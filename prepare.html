@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#FBFAF4">
+<title>جهّزوا ظرف الشلة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@800&family=Playpen+Sans+Arabic:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main><section>
+  <h1 class="small">ظرف الشلة</h1>
+  <form class="prep" id="form">
+    <p>الصور بتتقفل على جهازك إنت قبل ما تتبعت لأي حد. مفيش حاجة بتترفع من الصفحة دي.</p>
+    <label>اسم الشلة <small>هيظهر للدفعة كلها على الظرف</small><input id="name" required maxlength="40" autocomplete="off"></label>
+    <label>كلمة للشلة <small>اختياري، بتظهر بعد الفتح بس</small><textarea id="note" rows="3" maxlength="600"></textarea></label>
+    <label>الصور <small>لحد 30 صورة</small><input id="files" type="file" accept="image/*" multiple required></label>
+    <label>لينكات فيديوهات يوتيوب <small>اختياري، لينك في كل سطر</small><textarea id="links" rows="2" dir="ltr"></textarea></label>
+    <label>الباسورد<input id="pass" required autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <button type="button" class="btn light" id="gen">اقترح باسورد تاني</button>
+    <p><mark style="--m:var(--yel)">صوّروا الباسورد أو اكتبوه دلوقتي.</mark> لو ضاع محدش يقدر يرجّعه، ولا حتى اللي عامل الموقع. وخلّوا الصور الأصلية معاكم.</p>
+    <button class="btn" id="go">اقفل الظرف ونزّله</button>
+    <p id="msg" role="status"></p>
+  </form>
+</section></main>
+<script src="lock.js"></script><script src="words.js"></script><script src="prepare.js"></script>
+</body>
+</html>

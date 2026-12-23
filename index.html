@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBFAF4">
+<title>كومبيوتر ساينس، علوم عين شمس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@800&family=Playpen+Sans+Arabic:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero" id="head" style="padding:0"></div>
+  <div class="wear" id="wear">
+    <button class="hoodie" id="sun" aria-label="حوّل الشمس لـ QR والعكس">
+      <svg viewBox="0 0 400 360" aria-hidden="true"><g stroke="#15151B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <path fill="#36406F" d="M142 62Q92 74 74 108Q42 190 30 292Q50 306 80 302L108 200Q112 270 104 334Q200 350 296 334Q288 270 292 200L320 302Q350 306 370 292Q358 190 326 108Q308 74 258 62Z"/>
+        <path fill="#2B345C" d="M142 66Q138 14 200 10Q262 14 258 66Q236 104 200 112Q164 104 142 66Z"/>
+        <path fill="#1D2240" d="M160 62Q160 32 200 30Q240 32 240 62Q224 88 200 94Q176 88 160 62Z"/>
+        <path fill="none" d="M108 200Q106 160 114 136M292 200Q294 160 286 136M34 274Q56 288 86 282M366 274Q344 288 314 282M106 318Q200 332 294 318"/>
+        <path fill="none" stroke="#fff" d="M180 102Q176 116 179 132M220 102Q225 114 221 128"/>
+        <path fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 7" d="M150 74Q172 108 200 118Q228 108 250 74"/>
+      </g></svg>
+      <canvas id="sky"></canvas>
+    </button>
+    <div class="hint" id="hint"></div>
+  </div>
+  <p id="welcome"></p>
+</header>
+<main>
+  <section id="letter"></section>
+  <div id="years"></div>
+  <section class="videos" id="videos"></section>
+  <section class="jokes" id="jokes"></section>
+  <section class="memes" id="memes"></section>
+  <section class="people" id="people"></section>
+  <section class="future" id="future"></section>
+  <section class="groups" id="groups"></section>
+</main>
+<footer class="end" id="end"></footer>
+<dialog id="box" aria-label="عرض الصورة">
+  <img id="big" alt="">
+  <div class="bar">
+    <button id="prev">السابقة</button><span id="count"></span><button id="next">التالية</button><button id="close">إغلاق</button>
+  </div>
+</dialog>
+<dialog id="ask" aria-labelledby="ask-name">
+  <form id="ask-form">
+    <h2 id="ask-name"></h2>
+    <label>الباسورد<input id="ask-pass" type="password" required autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <label class="see"><input type="checkbox" id="ask-see"> وريني اللي بكتبه</label>
+    <p id="ask-msg" role="status"></p>
+    <button class="btn" id="ask-go">افتح الظرف</button>
+    <button type="button" class="btn light" id="ask-no">رجوع</button>
+  </form>
+</dialog>
+<script src="content.js"></script>
+<script src="media.js"></script>
+<script src="doodles.js"></script>
+<script src="lock.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
