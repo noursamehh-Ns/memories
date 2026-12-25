@@ -8,6 +8,29 @@ window.CONTENT = {
   sunHint: "دوس على الهودي!",
   sunCheer: "مبروك يا سينيورز!", // بتظهر مع الأضواء
 
+  // القطة اللي بتوصّل لأي حتة في الصفحة. القايمة بتتعمل لوحدها من عناوين الأجزاء
+  sound: { on: "الصوت شغّال، اقفله", off: "الصوت مقفول، شغّله" },
+  guide: { ask: "على فين العزم يا ولاد؟", top: "أول الصفحة", letter: "الرسالة", button: "القطة الدليل: اختار تروح فين" },
+
+  // خريطة الكلية: المكان بييجي على الطريق بالترتيب ده. الخريطة مرسومة من الخيال، مش بأماكن المباني الحقيقية
+  // draw اسم الرسمة: hall / arch / garden / tables / mosque / block / labs / cafe / stairs
+  // صور المكان في originals/places واسم الصورة يبدأ باسم المكان، زي: مدرج نوح 1.jpg
+  places: {
+    heading: "خريطة الكلية",
+    text: "كل مكان هنا ==شايل حكاية==. دوسوا على أي واحد، و==القطة هتوصّلكم==",
+    list: [
+      { name: "مدرج نوح", draw: "hall", story: "أول محاضرة، وأول مرة نقعد ورا خالص. ==ومن يومها ماطلعناش قدام==" },
+      { name: "مدرج حجازي", draw: "arch", story: "دخلنا متأخرين، وطلعنا كلنا على أطراف صوابعنا، و==الباب عمل صوت سمّع الكلية كلها==" },
+      { name: "Square 1", draw: "garden", story: "قعدنا «خمس دقايق بين المحاضرتين»، و==المحاضرة التانية راحت علينا==" },
+      { name: "Square 2", draw: "tables", story: "المقر الرسمي للدفعة. لو حد مش بيرد، ==هتلاقيه هنا==" },
+      { name: "الكافيتريا", draw: "cafe", story: "اجتماع المشروع كان على الأكل. ==الأكل خلص، والمشروع لأ==" },
+      { name: "الجامع", draw: "mosque", story: "أهدى مكان في الكلية. وقبل الامتحانات ==بيبقى أكتر مكان بنتقابل فيه==" },
+      { name: "جنيدي", draw: "block", story: "«نتقابل عند جنيدي» وكل واحد فينا ==واقف في ناحية تانية==" },
+      { name: "معامل علوم", draw: "labs", story: "الجهاز الوحيد اللي شغال ==كان اللي قاعد عليه حد تاني==" },
+      { name: "السلم بتاعنا", draw: "stairs", story: "مفيش كراسي؟ السلم موجود. ==اتحلّت عليه نص مشاكل الدفعة==" }
+    ],
+    more: "المكان اللي بعده", close: "اقفل", seen: "زرتوا", of: "من", done: "حافظين الكلية صم!"
+  },
   letter: {
     heading: "لينا إحنا، بعد عشر سنين",
     text: [
@@ -86,6 +109,65 @@ window.CONTENT = {
   ],
 
   // حيطة الميمز. الصور نفسها في originals/memes
+  // محكمة الخناقات: بتظهر بين الميمز والجوايز. الشخصيات والقضايا متألّفة، غيّروها بخناقات الجروب الحقيقية
+  court: {
+    heading: "محكمة جروب السينيورز",
+    text: "كل خناقة بدأت بـ==«مش قصدي حاجة»==، وخلصت بـ screenshot ==في جروب تاني==",
+    castHint: "دوسوا على أي حد فيهم ==يعترف==",
+    // look اسم الرسمة، وماتتغيرش. الباقي كله يتغير براحتكم
+    cast: [
+      { look: "cool", name: "البارد", role: "المتهم", says: "أنا كتبت ==«تمام»== بس. هي الكلمة دي عليها حاجة؟" },
+      { look: "hurt", name: "الحسّاس", role: "المجني عليه", says: "أنا مش زعلان. ==أنا بس بقول.==" },
+      { look: "mute", name: "الشاهدة الصامتة", role: "شاهدة", says: "قريت كل الرسايل، و==عملت نفسي نايمة==" },
+      { look: "fire", name: "أم فشار", role: "المحرّضة", says: "لأ ثانية واحدة، ==هو كان قصده إيه بالظبط؟==" },
+      { look: "peace", name: "حمامة السلام", role: "المصلّح", says: "صلّوا على النبي يا جماعة، ==إحنا إخوات==" },
+      { look: "gone", name: "أبو left", role: "هربان", says: "أنا خارج من الجروب ده نهائي! ==حد يرجّعني بس عشان الشيتات==" }
+    ],
+    // from لازم تبقى look من اللي فوق، و sys رسالة من الجروب نفسه
+    cases: [
+      { title: "قضية «تمام»", accused: "cool", victim: "hurt", messages: [
+        { from: "hurt", text: "يا جماعة أنا سهرت على الملخص ده 3 أيام، وعملته بالألوان، وحطيت فيه كل الشباتر، يا رب ينفعكم" },
+        { from: "cool", text: "تمام." },
+        { from: "hurt", text: "تمام؟ وبنقطة كمان؟" },
+        { from: "fire", text: "أوباااا، النقطة دي مقصودة" },
+        { from: "cool", text: "الكيبورد هو اللي بيحطها!" },
+        { from: "peace", text: "طب حد يبعت الملخص طيب؟" }
+      ], sentence: "يكتب ==«تسلم إيدك يا نجم»== 100 مرة، ومن غير ولا نقطة" },
+      { title: "قضية الريكورد", accused: "fire", victim: "peace", messages: [
+        { from: "peace", text: "ريكورد صوتي، 7:42 دقيقة" },
+        { from: "fire", text: "حد يلخّص؟" },
+        { from: "peace", text: "ده أنا بحكي عن ظروفي!" },
+        { from: "cool", text: "سمعته على 2x، كنت بتغنّي؟" },
+        { sys: "حمامة السلام مسح الرسالة" },
+        { from: "mute", text: "أنا كنت لسه هسمعه والله" }
+      ], sentence: "الجروب كله يسمع الريكورد ==على 0.5x==" },
+      { title: "قضية الرسالة الممسوحة", accused: "gone", victim: "hurt", messages: [
+        { sys: "أبو left مسح الرسالة" },
+        { from: "hurt", text: "كنت كاتب إيه؟" },
+        { from: "gone", text: "ولا حاجة" },
+        { from: "hurt", text: "كانت عليا صح؟" },
+        { from: "fire", text: "أنا شفتها قبل ما تتمسح... مش هقول" },
+        { from: "gone", text: "دي كانت «حد معاه شاحن؟»!" },
+        { sys: "أبو left خرج من الجروب" }
+      ], sentence: "براءة، وعلى المجني عليه إنه ==يجيب الشاحن==" },
+      { title: "قضية «في ناس»", accused: "peace", victim: "gone", messages: [
+        { from: "peace", text: "في ناس مابتشتغلش في المشروع، وهي عارفة نفسها" },
+        { from: "gone", text: "قصدك عليا؟" },
+        { from: "hurt", text: "لأ، ده قصده عليا أنا" },
+        { from: "cool", text: "أنا عارف إنه عليا، عادي" },
+        { from: "mute", text: "وأنا كمان؟" },
+        { from: "peace", text: "آسف يا جماعة، ==الرسالة دي لجروب تاني==" }
+      ], sentence: "حفظ القضية، لأن ==الكل طلع معترف==" }
+    ],
+    play: "شغّل الخناقة", replay: "عيدها تاني",
+    heat: ["هدوء", "حد زعل", "الجروب ولّع"],
+    question: "مين الغلطان؟",
+    all: "الجروب كله",
+    voted: "رأيك اتسجّل، و==ماحدش أخد بيه==",
+    early: "حكمت من غير ما تقرا؟ ==زي الجروب بالظبط==",
+    verdict: "حكمت المحكمة",
+    closed: "اتصالحوا"
+  },
   memes: {
     heading: "حيطة الميمز",
     text: "ممنوع الدخول لأي حد ==بيزعل بسرعة==. وكله هزار، ==حتى مع الدكاترة==",
@@ -171,6 +253,32 @@ window.CONTENT = {
   },
 
   // الخاتمة: ملخص، وبعده كلام، وبعده وعود
+  // عمارة السينيورز: كل واحد في شباك ومعاه الـ Instagram بتاعه
+  insta: {
+    heading: "عمارة السينيورز",
+    text: "اتخرجنا، بس ==لسه جيران==. خبّطوا على أي شباك",
+    // user اسم الأكونت أو اللينك كله. لو فاضي بيظهر كلام soon من غير لينك
+    page: { title: "السينيورز على Instagram", user: "" },
+    ring: "رنّ على العمارة كلها", hush: "اقفل الشبابيك",
+    soon: "الأكونت جاي", rent: "شقة للإيجار",
+    // الكاركتر بيتركّب من:
+    //   veil لون الطرحة، أو hair: short / curly / long / cap / bald، و hairColor لون الشعر أو الكاب
+    //   skin من 1 (فاتح) لـ 4 (غامق)، و shirt لون اللبس، و beard: true للدقن
+    //   mood: smile / laugh / wink / cool / shy، و extra: glasses / headphones / coffee / laptop / cat / heart
+    // أو pic: "insta/nour.png" لو عندكم صورة كاركتر جاهزة
+    people: [
+      { name: "نور", user: "", veil: "#8A2C45", skin: 1, shirt: "#2B2B36", mood: "smile", glasses: true, extra: "cat" },
+      { name: "اسمك هنا", user: "", hair: "short", skin: 2, shirt: "#7DE9F4", mood: "cool" },
+      { name: "اسمك هنا", user: "", veil: "#F7A8C4", skin: 2, shirt: "#D9F24B", mood: "laugh", extra: "coffee" },
+      { name: "اسمك هنا", user: "", hair: "curly", skin: 3, shirt: "#FFC476", mood: "laugh", extra: "headphones" },
+      { name: "اسمك هنا", user: "", hair: "long", hairColor: "#6B3F2A", skin: 1, shirt: "#DDD0FF", mood: "wink" },
+      { name: "اسمك هنا", user: "", hair: "cap", hairColor: "#36406F", skin: 2, shirt: "#FA9A95", mood: "wink" },
+      { name: "اسمك هنا", user: "", veil: "#3E8E7E", skin: 3, shirt: "#FFE79A", mood: "shy", extra: "heart" },
+      { name: "اسمك هنا", user: "", hair: "short", beard: true, skin: 3, shirt: "#D9F24B", mood: "smile", extra: "laptop" },
+      { name: "اسمك هنا", user: "", veil: "#8B6FE0", skin: 1, shirt: "#BFEFFA", mood: "wink", glasses: true },
+      { name: "اسمك هنا", user: "", hair: "bald", beard: true, skin: 4, shirt: "#FFD3E0", mood: "laugh" }
+    ]
+  },
   end: {
     heading: "مش عايزين ننسى",
     recap: [
